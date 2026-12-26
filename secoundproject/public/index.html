@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solaia — Botanical Skin Lab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --stone-bg: #f4f1ea;
+      --linen-surface: #eae5da;
+      --alabaster: #faf8f4;
+      --espresso: #1c1b19;
+      --olive-gray: #6f6c61;
+      --hairline: rgba(28, 27, 25, 0.12);
+      --font-display: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+      --font-italic: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--stone-bg);
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--stone-bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ================= HEADER ================= */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 80;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 20px 36px;
+      color: #fff;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease), padding 0.35s var(--ease);
+    }
+
+    .navbar.scrolled {
+      background: rgba(244, 241, 234, 0.92);
+      backdrop-filter: blur(12px);
+      color: var(--espresso);
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 36px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      justify-self: start;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      justify-self: end;
+    }
+
+    .nav-item {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-item:hover { opacity: 1; }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 96vh;
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: end;
+      gap: 40px;
+      padding: 120px 36px 52px;
+      color: #fff;
+      background: #2b2926;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7) contrast(1.02);
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(20, 19, 17, 0.68) 0%, rgba(20, 19, 17, 0.22) 60%, rgba(20, 19, 17, 0.55) 100%);
+      z-index: 1;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(46px, 5.8vw, 76px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 390px;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      background: var(--alabaster);
+      color: var(--espresso);
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .btn-underline {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      padding-bottom: 4px;
+    }
+
+    /* Interactive Hero Featured Deck */
+    .hero-showcase {
+      position: relative;
+      z-index: 2;
+      justify-self: end;
+      width: min(350px, 100%);
+      background: rgba(250, 248, 244, 0.94);
+      color: var(--espresso);
+      padding: 14px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.34);
+    }
+
+    .showcase-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--linen-surface);
+      margin-bottom: 14px;
+    }
+
+    .showcase-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease), opacity 0.25s ease;
+    }
+
+    .hero-showcase:hover .showcase-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .showcase-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(28, 27, 25, 0.78);
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+    }
+
+    .showcase-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .showcase-name {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .showcase-sub {
+      font-size: 10px;
+      color: var(--olive-gray);
+      margin-top: 2px;
+    }
+
+    .showcase-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-circle:hover {
+      background: var(--espresso);
+      color: #fff;
+    }
+
+    /* ================= SECTION (01) METHOD ================= */
+    .method-section {
+      position: relative;
+      min-height: 740px;
+      padding: 36px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #232220;
+      overflow: hidden;
+    }
+
+    .method-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08) brightness(0.56);
+      z-index: 0;
+    }
+
+    .section-top-meta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding-bottom: 16px;
+    }
+
+    .section-top-meta span {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .section-index {
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .method-panel {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 48px auto;
+      background: rgba(250, 248, 244, 0.96);
+      color: var(--espresso);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .method-tabs {
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .method-tab {
+      text-align: left;
+      padding: 24px 22px;
+      border-bottom: 1px solid var(--hairline);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .method-tab:last-child { border-bottom: none; }
+
+    .method-tab-num {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-bottom: 6px;
+    }
+
+    .method-tab-label {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 24px;
+    }
+
+    .method-tab.active {
+      background: var(--espresso);
+      color: #fff;
+    }
+
+    .method-tab.active .method-tab-num {
+      opacity: 0.7;
+    }
+
+    .method-content {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .method-content-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .method-content-body {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--olive-gray);
+      margin-bottom: 24px;
+    }
+
+    .method-actives {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      color: var(--espresso);
+    }
+
+    .method-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .method-quote {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.1;
+      font-weight: 300;
+    }
+
+    /* ================= SECTION (02) APOTHECARY INDEX ================= */
+    .index-section {
+      padding: 40px 36px 96px;
+      background: var(--stone-bg);
+      position: relative;
+    }
+
+    .index-section .section-top-meta {
+      border-color: var(--hairline);
+      color: var(--olive-gray);
+      margin-bottom: 64px;
+    }
+
+    .index-wrapper {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .index-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .index-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.3s var(--ease), color 0.3s ease, padding 0.3s var(--ease);
+    }
+
+    .index-row.active,
+    .index-row:hover {
+      background: var(--espresso);
+      color: #fff;
+      padding-left: 30px;
+      padding-right: 30px;
+    }
+
+    .index-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.4vw, 68px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .index-meta {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .index-preview-card {
+      margin: 36px auto 0;
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      align-items: center;
+      gap: 24px;
+      background: var(--alabaster);
+      border: 1px solid var(--hairline);
+      padding: 16px;
+      max-width: 720px;
+    }
+
+    .index-preview-card img {
+      width: 160px;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .index-preview-title {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .index-preview-copy {
+      font-size: 12px;
+      color: var(--olive-gray);
+      line-height: 1.5;
+    }
+
+    /* ================= SECTION 4: SEASONAL EDIT GRID ================= */
+    .edit-section {
+      padding: 64px 36px 96px;
+      background: var(--linen-surface);
+      display: grid;
+      grid-template-columns: 1fr 0.8fr 1.35fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .edit-col-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .edit-display {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 6.2vw, 90px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+    }
+
+    .edit-note {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--olive-gray);
+      max-width: 240px;
+      margin-top: 40px;
+    }
+
+    .edit-col-mid {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .edit-detail-photo {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #d8d2c5;
+      margin-bottom: 28px;
+    }
+
+    .edit-detail-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .formula-list {
+      list-style: none;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .formula-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12px;
+      cursor: pointer;
+      transition: padding-left 0.25s var(--ease);
+    }
+
+    .formula-item:hover {
+      padding-left: 8px;
+    }
+
+    .formula-item span:last-child {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--olive-gray);
+    }
+
+    .edit-col-right {
+      position: relative;
+      min-height: 580px;
+      overflow: hidden;
+      background: #cfc9bc;
+    }
+
+    .edit-col-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .edit-floating-cta {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(250, 248, 244, 0.92);
+      color: var(--espresso);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ================= SECTION 5: HERO INGREDIENT SPLIT ================= */
+    .spotlight-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 680px;
+      background: var(--alabaster);
+    }
+
+    .spotlight-gallery {
+      position: relative;
+      background: #dad4c8;
+      overflow: hidden;
+    }
+
+    .spotlight-gallery > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+
+    .thumb-strip {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      background: rgba(250, 248, 244, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 6px;
+    }
+
+    .thumb-btn {
+      width: 48px;
+      height: 48px;
+      opacity: 0.65;
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+
+    .thumb-btn.active,
+    .thumb-btn:hover {
+      opacity: 1;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spotlight-info {
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .spotlight-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 54px);
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .spotlight-frame {
+      width: min(300px, 85%);
+      aspect-ratio: 1 / 1;
+      background: var(--stone-bg);
+      padding: 20px;
+      border: 1px solid var(--hairline);
+      margin: 28px 0;
+    }
+
+    .spotlight-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .spotlight-copy {
+      max-width: 360px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--olive-gray);
+      margin-bottom: 18px;
+    }
+
+    .btn-dark {
+      background: var(--espresso);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background: var(--espresso);
+      color: var(--alabaster);
+      padding: 44px 36px 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 40px;
+    }
+
+    .footer-brand-lg {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.5vw, 56px);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-motto {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 46px);
+      text-transform: uppercase;
+    }
+
+    .footer-motto span { color: rgba(255, 255, 255, 0.38); }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.3fr;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .footer-heading {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .newsletter-box {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .newsletter-box input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .footer-legal {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ================= BAG DRAWER ================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.45);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(400px, 100%);
+      background: var(--alabaster);
+      z-index: 110;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--espresso);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 130;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero, .edit-section, .spotlight-split, .method-panel {
+        grid-template-columns: 1fr;
+      }
+      .hero-showcase { justify-self: start; }
+      .index-preview-card { grid-template-columns: 1fr; }
+      .footer-cols { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero, .method-section, .index-section, .edit-section, .footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .footer-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="brand">Solaia</a>
+
+    <nav class="nav-links">
+      <a href="#index" class="nav-item">Formulas</a>
+      <a href="#method" class="nav-item">Method</a>
+      <a href="#edit" class="nav-item">Seasonal Edit</a>
+      <a href="#spotlight" class="nav-item">Recovery Balm</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-item" id="openBag">Bag (<span id="bagCount">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img
+      src="https://images.unsplash.com/photo-1763264683444-8d0dcb2ebecf?fm=jpg&q=80&w=2200&auto=format&fit=crop"
+      alt="Botanical shadow on stone wall"
+      class="hero-bg"
+    />
+    <div class="hero-scrim"></div>
+
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Botanical Skin Architecture</p>
+      <h1 class="hero-title">
+        Calm skin, <em>deliberately</em> formulated.
+      </h1>
+      <p class="hero-desc">
+        Small-batch emulsions crafted with cold-pressed plant lipids and clinical peptides—built to restore your barrier without clutter.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#edit" class="btn-pill">Explore Formulas</a>
+        <a href="#method" class="btn-underline">Our 3-Part Method</a>
+      </div>
+    </div>
+
+    <!-- Interactive Product Deck -->
+    <div class="hero-showcase">
+      <div class="showcase-img-wrap">
+        <span class="showcase-tag" id="deckTag">Barrier Care</span>
+        <img
+          id="deckImg"
+          src="https://images.unsplash.com/photo-1788700632990-d337396576a1?fm=jpg&q=80&w=1000&auto=format&fit=crop"
+          alt="Ceramide Dew Elixir"
+        />
+      </div>
+      <div class="showcase-footer">
+        <div>
+          <div class="showcase-name" id="deckTitle">Ceramide Dew Elixir</div>
+          <div class="showcase-sub" id="deckPrice">$58 · 30 ml</div>
+        </div>
+        <div class="showcase-controls">
+          <button class="icon-circle" id="prevSlide" aria-label="Previous">&larr;</button>
+          <button class="icon-circle" id="nextSlide" aria-label="Next">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION (01) METHOD -->
+  <section class="method-section" id="method">
+    <img
+      src="https://images.unsplash.com/photo-1757474816873-3754354d67dc?fm=jpg&q=80&w=2200&auto=format&fit=crop"
+      alt="Monochrome botanical foliage"
+      class="method-bg"
+    />
+
+    <div class="section-top-meta">
+      <span>The Solaia Method · Daily Skin Rhythm</span>
+      <span class="section-index">(01)</span>
+    </div>
+
+    <div class="method-panel">
+      <div class="method-tabs" id="methodTabs">
+        <button class="method-tab active" data-step="0">
+          <span class="method-tab-num">Phase 01</span>
+          <span class="method-tab-label">Reset</span>
+        </button>
+        <button class="method-tab" data-step="1">
+          <span class="method-tab-num">Phase 02</span>
+          <span class="method-tab-label">Replenish</span>
+        </button>
+        <button class="method-tab" data-step="2">
+          <span class="method-tab-num">Phase 03</span>
+          <span class="method-tab-label">Shield</span>
+        </button>
+      </div>
+
+      <div class="method-content">
+        <div>
+          <h2 class="method-content-title" id="methodTitle">Reset without stripping.</h2>
+          <p class="method-content-body" id="methodBody">
+            Evening skin needs dissolution, not friction. Our oil-to-milk botanical balm melts mineral UV filters and city buildup while preserving natural ceramides.
+          </p>
+        </div>
+        <div class="method-actives" id="methodActives">
+          Key Actives: Chamomile Ester · Oat Lipid · Squalane
+        </div>
+      </div>
+    </div>
+
+    <div class="method-bottom">
+      <p class="method-quote">Fewer steps. Deeper resilience.</p>
+      <button class="btn-pill" onclick="addToBag('3-Step Starter Kit', 124)">Add Starter Kit · $124</button>
+    </div>
+  </section>
+
+  <!-- SECTION (02) APOTHECARY INDEX -->
+  <section class="index-section" id="index">
+    <div class="section-top-meta">
+      <span>Apothecary Index · Formulated by Function</span>
+      <span class="section-index">(02)</span>
+    </div>
+
+    <div class="index-wrapper">
+      <ul class="index-list" id="indexList">
+        <li
+          class="index-row active"
+          data-title="Barrier Care"
+          data-copy="Ceramide-rich milks and balms designed for reactive, overworked skin."
+          data-img="https://images.unsplash.com/photo-1778373620793-a369943bf9b3?fm=jpg&q=80&w=900&auto=format&fit=crop"
+        >
+          <span class="index-title">Barrier Care</span>
+          <span class="index-meta">04 Formulas</span>
+        </li>
+        <li
+          class="index-row"
+          data-title="Botanical Oils"
+          data-copy="Cold-pressed seed oils infused with sea buckthorn and rosehip."
+          data-img="https://images.unsplash.com/photo-1788178849009-7a8f0e9d0e06?fm=jpg&q=80&w=900&auto=format&fit=crop"
+        >
+          <span class="index-title">Botanical Oils</span>
+          <span class="index-meta">03 Formulas</span>
+        </li>
+        <li
+          class="index-row"
+          data-title="Mineral Sun"
+          data-copy="Sheer non-nano zinc protection that leaves zero chalky cast."
+          data-img="https://images.unsplash.com/photo-1782034493928-d8410275cfcd?fm=jpg&q=80&w=900&auto=format&fit=crop"
+        >
+          <span class="index-title">Mineral Sun</span>
+          <span class="index-meta">02 Formulas</span>
+        </li>
+        <li
+          class="index-row"
+          data-title="Hydrosol Mists"
+          data-copy="Steam-distilled floral waters to prime skin between layers."
+          data-img="https://images.unsplash.com/photo-1778765412357-1716ca013509?fm=jpg&q=80&w=900&auto=format&fit=crop"
+        >
+          <span class="index-title">Hydrosol Mists</span>
+          <span class="index-meta">03 Formulas</span>
+        </li>
+      </ul>
+
+      <div class="index-preview-card">
+        <img id="indexImg" src="https://images.unsplash.com/photo-1778373620793-a369943bf9b3?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Category preview" />
+        <div>
+          <div class="index-preview-title" id="indexTitle">Barrier Care</div>
+          <p class="index-preview-copy" id="indexCopy">
+            Ceramide-rich milks and balms designed for reactive, overworked skin.
+          </p>
+        </div>
+        <a href="#edit" class="btn-dark">Browse</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SEASONAL EDIT -->
+  <section class="edit-section" id="edit">
+    <div class="edit-col-left">
+      <h2 class="edit-display">
+        Winter<br />Barrier<br />Edit<br />2026
+      </h2>
+      <p class="edit-note">
+        Formulated in small batches for dry climates and shifting seasons. Click any formula to add directly to your bag.
+      </p>
+    </div>
+
+    <div class="edit-col-mid">
+      <div class="edit-detail-photo">
+        <img src="https://images.unsplash.com/photo-1702482527875-e16d07f0d91b?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Editorial portrait" />
+      </div>
+
+      <ul class="formula-list">
+        <li class="formula-item" onclick="addToBag('Ceramide Dew Elixir', 58)">
+          <span>Ceramide Dew Elixir</span><span>$58 · Add +</span>
+        </li>
+        <li class="formula-item" onclick="addToBag('Cold-Pressed Rosehip Oil', 46)">
+          <span>Cold-Pressed Rosehip Oil</span><span>$46 · Add +</span>
+        </li>
+        <li class="formula-item" onclick="addToBag('Cloud Mineral Veil SPF 40', 44)">
+          <span>Cloud Mineral Veil SPF 40</span><span>$44 · Add +</span>
+        </li>
+        <li class="formula-item" onclick="addToBag('Chamomile Cleansing Balm', 38)">
+          <span>Chamomile Cleansing Balm</span><span>$38 · Add +</span>
+        </li>
+        <li class="formula-item" onclick="addToBag('Blue Tansy Recovery Balm', 52)">
+          <span>Blue Tansy Recovery Balm</span><span>$52 · Add +</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="edit-col-right">
+      <img src="https://images.unsplash.com/photo-1778765412357-1716ca013509?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="Solaia seasonal bottles" />
+      <button class="edit-floating-cta" onclick="addToBag('Complete Winter Edit', 185)">
+        Shop Full Edit · $185 &rarr;
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SPOTLIGHT SPLIT -->
+  <section class="spotlight-split" id="spotlight">
+    <div class="spotlight-gallery">
+      <img
+        id="spotlightMain"
+        src="https://images.unsplash.com/photo-1788700632990-d337396576a1?fm=jpg&q=80&w=1400&auto=format&fit=crop"
+        alt="Recovery balm studio shot"
+      />
+      <div class="thumb-strip">
+        <button class="thumb-btn active" data-src="https://images.unsplash.com/photo-1788700632990-d337396576a1?fm=jpg&q=80&w=1400&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1788700632990-d337396576a1?fm=jpg&q=80&w=300&auto=format&fit=crop" alt="View 1" />
+        </button>
+        <button class="thumb-btn" data-src="https://images.unsplash.com/photo-1782034493928-d8410275cfcd?fm=jpg&q=80&w=1400&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1782034493928-d8410275cfcd?fm=jpg&q=80&w=300&auto=format&fit=crop" alt="View 2" />
+        </button>
+        <button class="thumb-btn" data-src="https://images.unsplash.com/photo-1788178849009-7a8f0e9d0e06?fm=jpg&q=80&w=1400&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1788178849009-7a8f0e9d0e06?fm=jpg&q=80&w=300&auto=format&fit=crop" alt="View 3" />
+        </button>
+      </div>
+    </div>
+
+    <div class="spotlight-info">
+      <h2 class="spotlight-title">Hero Formula:<br />Blue Tansy Balm</h2>
+
+      <div class="spotlight-frame">
+        <img src="https://images.unsplash.com/photo-1778373620793-a369943bf9b3?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Blue Tansy Recovery Balm" />
+      </div>
+
+      <div>
+        <p class="spotlight-copy">
+          Concentrated Moroccan blue tansy and shea phytosterols calm visible redness overnight—leaving skin cushiony, matte-soft, and balanced by morning.
+        </p>
+        <button class="btn-dark" onclick="addToBag('Blue Tansy Recovery Balm', 52)">
+          Add Balm · $52
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand-lg">Solaia</div>
+      <div class="footer-motto"><span>Pure Botanicals,</span> Proven Calm</div>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <h3 class="footer-heading">Atelier</h3>
+        <ul class="footer-list">
+          <li><a href="mailto:atelier@solaiaskin.com">atelier@solaiaskin.com</a></li>
+          <li>Lomé · Paris</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list">
+          <li><a href="#index">Formulas</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#edit">Winter Edit</a></li>
+          <li><a href="#spotlight">Recovery Balm</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Follow</h3>
+        <ul class="footer-list">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Dispatches</h3>
+        <form class="newsletter-box" id="newsForm">
+          <input type="email" placeholder="Your email address" required />
+          <button type="submit">&rarr;</button>
+        </form>
+        <p style="font-size:11px;color:rgba(255,255,255,0.45);">
+          Seasonal formulation notes only. Unsubscribe anytime.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>&copy; 2026 Solaia Botanical Lab</span>
+      <span>Privacy · Terms · Shipping</span>
+    </div>
+  </footer>
+
+  <!-- BAG DRAWER -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div>
+      <div class="drawer-head">
+        <span style="font-family:var(--font-italic);font-style:italic;font-size:26px;">Your Bag</span>
+        <button id="closeBag" style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;">Close</button>
+      </div>
+      <div class="drawer-items" id="drawerItems">
+        <p style="font-size:12px;color:var(--olive-gray);">Your bag is empty.</p>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:14px 0;border-top:1px solid var(--hairline);">
+        <span>Subtotal</span>
+        <strong id="bagTotal">$0</strong>
+      </div>
+      <button class="btn-dark" style="width:100%;" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    // Navbar scroll state
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Hero Showcase Carousel
+    const slides = [
+      {
+        tag: 'Barrier Care',
+        title: 'Ceramide Dew Elixir',
+        price: '$58 · 30 ml',
+        img: 'https://images.unsplash.com/photo-1788700632990-d337396576a1?fm=jpg&q=80&w=1000&auto=format&fit=crop'
+      },
+      {
+        tag: 'Botanical Oils',
+        title: 'Cold-Pressed Rosehip Oil',
+        price: '$46 · 30 ml',
+        img: 'https://images.unsplash.com/photo-1788178849009-7a8f0e9d0e06?fm=jpg&q=80&w=1000&auto=format&fit=crop'
+      },
+      {
+        tag: 'Night Recovery',
+        title: 'Blue Tansy Recovery Balm',
+        price: '$52 · 50 ml',
+        img: 'https://images.unsplash.com/photo-1778373620793-a369943bf9b3?fm=jpg&q=80&w=1000&auto=format&fit=crop'
+      }
+    ];
+    let slideIdx = 0;
+
+    function renderSlide() {
+      const s = slides[slideIdx];
+      document.getElementById('deckTag').textContent = s.tag;
+      document.getElementById('deckTitle').textContent = s.title;
+      document.getElementById('deckPrice').textContent = s.price;
+      document.getElementById('deckImg').src = s.img;
+    }
+
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      slideIdx = (slideIdx + 1) % slides.length;
+      renderSlide();
+    });
+    document.getElementById('prevSlide').addEventListener('click', () => {
+      slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+      renderSlide();
+    });
+
+    // Method Tabs
+    const steps = [
+      {
+        title: 'Reset without stripping.',
+        body: 'Evening skin needs dissolution, not friction. Our oil-to-milk botanical balm melts mineral UV filters and city buildup while preserving natural ceramides.',
+        actives: 'Key Actives: Chamomile Ester · Oat Lipid · Squalane'
+      },
+      {
+        title: 'Replenish deep hydration.',
+        body: 'Concentrated bio-fermented peptides and multi-weight hyaluronic acid draw moisture below the surface to soften fine dehydration lines.',
+        actives: 'Key Actives: Bio-Peptide Complex · Panthenol · Rosewater'
+      },
+      {
+        title: 'Shield against daily stress.',
+        body: 'Breathable plant ceramides and mineral zinc lock in hydration and defend against UV and environmental oxidation all day.',
+        actives: 'Key Actives: Non-Nano Zinc · Ceramide NP · Blue Tansy'
+      }
+    ];
+
+    document.querySelectorAll('.method-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.method-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const data = steps[Number(tab.dataset.step)];
+        document.getElementById('methodTitle').textContent = data.title;
+        document.getElementById('methodBody').textContent = data.body;
+        document.getElementById('methodActives').textContent = data.actives;
+      });
+    });
+
+    // Apothecary Index Switcher
+    document.querySelectorAll('.index-row').forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        document.querySelectorAll('.index-row').forEach((r) => r.classList.remove('active'));
+        row.classList.add('active');
+        document.getElementById('indexTitle').textContent = row.dataset.title;
+        document.getElementById('indexCopy').textContent = row.dataset.copy;
+        document.getElementById('indexImg').src = row.dataset.img;
+      });
+    });
+
+    // Spotlight Thumbnails
+    document.querySelectorAll('.thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.thumb-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const main = document.getElementById('spotlightMain');
+        main.style.opacity = 0.4;
+        setTimeout(() => {
+          main.src = btn.dataset.src;
+          main.style.opacity = 1;
+        }, 150);
+      });
+    });
+
+    // Bag Drawer
+    const bag = [];
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const toast = document.getElementById('toast');
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function renderBag() {
+      const count = bag.reduce((s, i) => s + i.qty, 0);
+      const total = bag.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById('bagCount').textContent = count;
+      document.getElementById('bagTotal').textContent = `$${total}`;
+      const list = document.getElementById('drawerItems');
+      if (!bag.length) {
+        list.innerHTML = `<p style="font-size:12px;color:var(--olive-gray);">Your bag is empty.</p>`;
+        return;
+      }
+      list.innerHTML = bag.map((item, i) => `
+        <div class="bag-row">
+          <div>
+            <div>${item.name}</div>
+            <small style="color:var(--olive-gray);">$${item.price} &times; ${item.qty}</small>
+          </div>
+          <button onclick="removeItem(${i})" style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    window.addToBag = function(name, price) {
+      const found = bag.find((i) => i.name === name);
+      if (found) found.qty += 1;
+      else bag.push({ name, price, qty: 1 });
+      renderBag();
+      showToast(`${name} added`);
+    };
+
+    window.removeItem = function(idx) {
+      bag.splice(idx, 1);
+      renderBag();
+    };
+
+    document.getElementById('openBag').addEventListener('click', () => {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+    });
+
+    function closeBag() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    document.getElementById('closeBag').addEventListener('click', closeBag);
+    backdrop.addEventListener('click', closeBag);
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      showToast(bag.length ? 'Proceeding to checkout...' : 'Your bag is empty');
+    });
+
+    document.getElementById('newsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Subscribed to Solaia dispatches');
+    });
+  </script>
+</body>
+</html>
